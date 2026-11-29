@@ -1,6 +1,6 @@
 {
-  "time": "2026-11-29T13:06:30.000Z",
+  "time": "2026-11-29T14:06:11.855596+00:00",
   "stage": "email_not_found",
-  "detail": "Watchdog2 check: no Daily Job Report email from onservicetitan.com found for today (searched sender=onservicetitan.com, afterDateTime=2026-11-29, order=newest; also confirmed via unconstrained sender search -- only old 'overdue tasks' emails from Nov 1-2 present, 0 results after 2026-11-29). Primary (12:07:58Z, stage=failed) and watchdog1 (12:36:05Z, stage=email_not_found) also found none. Report usually arrives ~13:03-13:10 UTC; as of this check (13:06 UTC) it still had not arrived. Not guessing or proceeding -- stopping per instructions.",
-  "run_context": "watchdog2"
+  "detail": "Watchdog3 check: no Daily Job Report email from onservicetitan.com found for today (searched sender=onservicetitan.com, afterDateTime=2026-11-29, order=newest -- 0 results; also confirmed via unconstrained sender search -- only old overdue-tasks emails from Oct 31-Nov 2 present, totalResultCount=3, none after 2026-11-02). Primary (12:07:58Z, stage=failed), watchdog1 (12:36:05Z, stage=email_not_found) and watchdog2 (13:06:30Z, stage=email_not_found) also found none. Report still had not arrived as of this check (14:06 UTC). Not guessing or proceeding -- stopping per instructions.",
+  "run_context": "watchdog3"
 }
