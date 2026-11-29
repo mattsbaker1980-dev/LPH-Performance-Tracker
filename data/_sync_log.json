@@ -1,6 +1,6 @@
 {
-  "time": "2026-11-29T12:07:58.035Z",
-  "stage": "failed",
-  "detail": "Step 1: no 'Daily Job Report' email from onservicetitan.com found for today's local calendar date (searched sender=onservicetitan.com and query='Daily Job Report', afterDateTime=2026-11-29, both empty). Checked at 2026-11-29T12:07Z. Report on the last two days arrived ~13:03-13:10 UTC (8:03 AM local), so it likely hasn't been sent yet this run. Did not guess or proceed -- stopping per instructions for the watchdog to retry later.",
-  "run_context": "scheduled"
+  "time": "2026-11-29T12:36:05.975Z",
+  "stage": "email_not_found",
+  "detail": "Watchdog check: no Daily Job Report email from onservicetitan.com found for today (searched sender=onservicetitan.com, afterDateTime=2026-11-29, order=newest) as of 2026-11-29T12:36:05.975Z. Primary's own 12:07:58Z attempt also found none and logged stage=failed, noting the report usually arrives ~13:03-13:10 UTC. Not guessing or proceeding -- stopping per watchdog instructions.",
+  "run_context": "watchdog"
 }
