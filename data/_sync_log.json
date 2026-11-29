@@ -1,1 +1,6 @@
-{"time":"2026-11-28T14:07:05.021Z","stage":"done","detail":"Sync completed successfully","run_context":"watchdog3","confirmed_max_date":"2026-11-27","confirmed_row_counts":{"dd":1036,"td":5219,"install":1178},"report_revenue_reconciled":true}
+{
+  "time": "2026-11-29T12:07:58.035Z",
+  "stage": "failed",
+  "detail": "Step 1: no 'Daily Job Report' email from onservicetitan.com found for today's local calendar date (searched sender=onservicetitan.com and query='Daily Job Report', afterDateTime=2026-11-29, both empty). Checked at 2026-11-29T12:07Z. Report on the last two days arrived ~13:03-13:10 UTC (8:03 AM local), so it likely hasn't been sent yet this run. Did not guess or proceed -- stopping per instructions for the watchdog to retry later.",
+  "run_context": "scheduled"
+}
