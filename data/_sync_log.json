@@ -1,6 +1,1 @@
-{
-  "time": "2026-11-30T12:36:04.121Z",
-  "stage": "email_not_found",
-  "detail": "Watchdog (~25min after primary): searched sender=onservicetitan.com, afterDateTime=today, order=newest in Outlook -- 0 results. No Daily Job Report email present yet as of this check.",
-  "run_context": "watchdog"
-}
+{"time":"2026-11-30T13:08:31.733Z","stage":"started","detail":"Parsing /root/.claude/projects/-home-claude/148b55d8-e623-5ee0-85d0-d838874e154d/tool-results/mcp-Microsoft_365-read_resource-1796044100059-on3kkt.txt","run_context":"watchdog2"}
