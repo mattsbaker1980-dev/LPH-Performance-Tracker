@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-01T12:07:30.669Z",
-  "stage": "failed",
-  "detail": "Step 1: no Daily Job Report email found from onservicetitan.com for today (2026-12-01). Most recent email from that sender is an overdue-tasks notice dated 2026-11-02 -- no Daily Job Report appears to have arrived in nearly a month. Stopped before Step 2/3 per instructions rather than guessing.",
-  "run_context": "scheduled"
+  "time": "2026-12-01T12:36:14.212Z",
+  "stage": "email_not_found",
+  "detail": "Watchdog independently confirmed: no 'Daily Job Report' email from onservicetitan.com found for today (2026-12-01). Searched sender onservicetitan.com with no date filter (newest first): only 'Action Required: You have overdue tasks' notices found, most recent dated 2026-11-02. No Daily Job Report email has arrived in nearly a month. Primary sync's own log entry (stage: failed, logged ~2026-12-01T12:07Z) reported the same finding independently. Stopped before Step 2/3 per instructions rather than guessing.",
+  "run_context": "watchdog"
 }
