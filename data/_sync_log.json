@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-01T12:36:14.212Z",
+  "time": "2026-12-01T13:07:20.546Z",
   "stage": "email_not_found",
-  "detail": "Watchdog independently confirmed: no 'Daily Job Report' email from onservicetitan.com found for today (2026-12-01). Searched sender onservicetitan.com with no date filter (newest first): only 'Action Required: You have overdue tasks' notices found, most recent dated 2026-11-02. No Daily Job Report email has arrived in nearly a month. Primary sync's own log entry (stage: failed, logged ~2026-12-01T12:07Z) reported the same finding independently. Stopped before Step 2/3 per instructions rather than guessing.",
-  "run_context": "watchdog"
+  "detail": "Watchdog2 independently confirmed: no Daily Job Report email from onservicetitan.com found for today (2026-12-01). Searched sender onservicetitan.com with no date filter (newest first, limit 10): totalResultCount is only 3 across the whole mailbox, all three are \"Action Required: You have overdue tasks\" notices (most recent 2026-11-01/11-02), not Daily Job Report emails. This is the third independent confirmation today (primary ~12:07Z, watchdog1 ~12:36Z, now watchdog2) that the Daily Job Report email has not arrived in nearly a month. This looks like a broken report subscription/delivery rather than a transient stall -- flagging for the user rather than retrying further. Stopped before Step 2/3 per instructions rather than guessing.",
+  "run_context": "watchdog2"
 }
