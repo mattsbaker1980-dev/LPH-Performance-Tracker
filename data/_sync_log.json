@@ -1,1 +1,1 @@
-{"time":"2026-12-02T14:07:01.494Z","stage":"started","detail":"Parsing /root/.claude/projects/-home-claude/029900f3-be3c-5121-8b7b-4aeaf9cfdbce/tool-results/mcp-Microsoft_365-read_resource-1796220407709-ewk20u.txt","run_context":"watchdog3"}
+{"time":"2026-12-02T14:07:03.208Z","stage":"reconciled_ok","detail":"captured=146901.67 excluded=146901.67 total=293803.34","run_context":"watchdog3"}
