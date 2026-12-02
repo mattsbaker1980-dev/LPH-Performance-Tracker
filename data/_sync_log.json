@@ -1,6 +1,1 @@
-{
-  "time": "2026-12-02T13:07:49.198Z",
-  "stage": "email_not_found",
-  "detail": "Watchdog2 run at ~13:06Z on 2026-12-02 checked for today's Daily Job Report email. Method: outlook_email_search query=\"Daily Job Report\" afterDateTime=2026-12-02T00:00:00 -> zero results; query=\"Daily Job Detail\" -> matched only OTHER same-sender ServiceTitan report emails received 13:03-13:05Z today (All Estimates - Daily, Daily Sold Estimates Report, Daily Invoice Line Items with Description Report, Daily Materials Vs. Invoice Report), none titled Daily Job Report or carrying a Daily Job Detail attachment. (Note: a bare sender-only search with no query parameter returned stale/incomplete results from Nov 1-2 -- full-text query search was used instead and is more reliable here.) This run falls right at the tail of the predicted 13:02-13:10Z delivery window noted in the prior watchdog log, and siblings reports have already landed, but the specific Daily Job Report/Daily Job Detail email itself had not arrived by 13:06Z. Per instructions, stopping here without proceeding to Step 2/3. Recommend a later run (or a one-off fire) after ~13:15Z to catch it if it lands late today.",
-  "run_context": "watchdog2"
-}
+{"time":"2026-12-02T14:07:01.494Z","stage":"started","detail":"Parsing /root/.claude/projects/-home-claude/029900f3-be3c-5121-8b7b-4aeaf9cfdbce/tool-results/mcp-Microsoft_365-read_resource-1796220407709-ewk20u.txt","run_context":"watchdog3"}
