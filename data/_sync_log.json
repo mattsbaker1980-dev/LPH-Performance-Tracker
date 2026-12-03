@@ -1,1 +1,6 @@
-{"time":"2026-12-03T12:07:43.454Z","stage":"failed","detail":"Step 1: No \"Daily Job Report\" email from onservicetitan.com found for today (2026-12-03) as of 12:06 UTC. Only one onservicetitan.com email exists today so far: \"PO Cost Refresh\" (received 2026-12-03T12:03:39Z). Based on the last two days pattern, the Daily Job Report typically arrives ~13:02-13:10 UTC, so this scheduled run (fired ~12:06 UTC) is likely just earlier than the report send time. Stopping per instructions rather than guessing; did not run daily_sync.js.","run_context":"scheduled"}
+{
+  "time": "2026-12-03T12:36:35.052Z",
+  "stage": "email_not_found",
+  "detail": "Step 1: No \"Daily Job Report\" email from onservicetitan.com found for today (2026-12-03) as of 12:35 UTC (watchdog run). Most recent onservicetitan.com email today so far is \"PO Cost Refresh\" (received 2026-12-03T12:03:39Z); no Employee Time, Daily Job Report, or other later report has arrived yet. Based on the last pattern (yesterday's Daily Job Report arrived 2026-12-02T13:10:17Z), the report typically arrives ~13:02-13:10 UTC, so this watchdog run (checking ~12:35 UTC) is still earlier than the usual send time. Primary run at 12:07 UTC today already logged the same finding (stage failed). Stopping per instructions rather than guessing; did not run daily_sync.js.",
+  "run_context": "watchdog"
+}
