@@ -432,6 +432,7 @@ function computeTotals(dept, tech, mode){
   const t = emptyMetrics();
   Object.values(ds).forEach(v=> METRIC_FIELDS.forEach(f=> t[f]+=v[f]));
   addOppCoverage(t, ds);
+  t.ct = ctCounts(dept, tech, range.from, range.to);
   let install = 0; Object.values(is).forEach(v=> install+=v);
   t.baseRev = t.rev;
   t.install = install;
@@ -445,6 +446,7 @@ function computeCompanyTotals(mode){
   const t = emptyMetrics();
   Object.values(ds).forEach(v=> METRIC_FIELDS.forEach(f=> t[f]+=v[f]));
   addOppCoverage(t, ds);
+  t.ct = ctCounts(null, null, range.from, range.to);
   let install = 0;
   installDeptsPresent().forEach(dept=>{ install += installTotalFor(dept, null); });
   t.baseRev = t.rev;
@@ -478,6 +480,88 @@ function oppCoverageNote(o){
   return '';
 }
 
+
+/* ===== Demand / System Check counts from the Job Review (Dec 2026, Matt) =====
+   Calls run, money calls and revenue for Demand and System Checks come from the Job Review's job data
+   (repo LPH-Materials-Invoice, data/review/<month>.slim.json, from Sept 2026) counted with the Job Review's
+   C&T rules (ct-rules.js in that repo -- one shared copy, so the two tools always agree). Days before the
+   Job Review's data starts fall back to ServiceTitan's Opportunity/Converted flags from the daily sync. */
+const JR_RAW = 'https://raw.githubusercontent.com/mattsbaker1980-dev/LPH-Materials-Invoice/main/';
+const JR = {ready:false, failed:false, months:[], start:null, loaded:{}, loading:{}, agg:{}};
+const JR_DEPT = {'Plumbing':'Plumbing','Sewer Service':'Sewer','Sewer Install':'Sewer','HVAC Service':'HVAC','HVAC Install':'HVAC','Electrical':'Electrical'};
+function jrShort(n){ const p=String(n||'').trim().split(/\s+/); return p.length>1 ? p[0]+' '+p[p.length-1][0]+'.' : (p[0]||''); }
+let jrRerenderTimer = null;
+function jrRerender(){
+  clearTimeout(jrRerenderTimer);
+  jrRerenderTimer = setTimeout(()=>{ if(appDataReady && (currentView==='overview' || DEPTS.includes(currentView))) switchView(currentView); }, 50);
+}
+async function jrInit(){
+  JR.ready=false; JR.failed=false; JR.loaded={}; JR.loading={}; JR.agg={};
+  try{
+    const [code, idx] = await Promise.all([
+      fetch(JR_RAW+'ct-rules.js', {cache:'no-store'}).then(r=> r.ok ? r.text() : Promise.reject(new Error('rules '+r.status))),
+      fetch(JR_RAW+'data/review/index.json', {cache:'no-store'}).then(r=> r.ok ? r.json() : Promise.reject(new Error('index '+r.status)))
+    ]);
+    new Function(code)();
+    if(!window.LPHCT) throw new Error('rules missing');
+    JR.months = (idx.months||[]).slice().sort();
+    JR.start = JR.months.length ? JR.months[0]+'-01' : null;
+    JR.ready = true;
+  }catch(e){ JR.failed = true; console.warn('Job Review data unavailable', e); }
+  jrRerender();
+}
+function jrLoadMonth(m){
+  if(JR.loaded[m] || JR.loading[m]) return;
+  JR.loading[m] = fetch(JR_RAW+'data/review/'+m+'.slim.json', {cache:'no-store'}).then(r=> r.ok ? r.json() : Promise.reject(new Error(m+' '+r.status))).then(d=>{
+    Object.values(d.jobs||{}).forEach(j=>{
+      const date = j.completionDate; if(!date) return;
+      const dept = JR_DEPT[LPHCT.dept(j.businessUnit)]; if(!dept) return;
+      j.estimates = j.estimates||[]; j.invoices = j.invoices||[];
+      LPHCT.classify(j);
+      if(!j._kind && !j._ctFollow) return;
+      [dept+'|'+(j.primaryTech||'')+'|'+date, dept+'||'+date].forEach(k=>{ LPHCT.tally(JR.agg[k] = JR.agg[k] || LPHCT.emptyCounts(), j); });
+    });
+    JR.loaded[m] = true;
+  }).catch(e=>{ console.warn('Job Review month failed', m, e); JR.loaded[m] = 'failed'; }).finally(()=>{ delete JR.loading[m]; jrRerender(); });
+}
+function isoDays(from, to){ const out=[]; const d=new Date(from+'T12:00:00Z'), e=new Date(to+'T12:00:00Z'); while(d<=e){ out.push(d.toISOString().slice(0,10)); d.setUTCDate(d.getUTCDate()+1); } return out; }
+// Demand / System Check counts for a dept (null = all depts) or one tech, over [from, to]:
+// {dc,dm,dr, sc,sm,sr} = calls run, money calls, revenue; plus where the numbers came from.
+function ctCounts(dept, tech, from, to){
+  const c = {dc:0,dm:0,dr:0,sc:0,sm:0,sr:0, jrDays:0, stBefore:null, pending:false};
+  const depts = dept ? [dept] : DEPTS;
+  const cut = (JR.ready && JR.start) ? (JR.start > from ? JR.start : from) : null; // first day counted from the Job Review
+  // ServiceTitan flags for days before the Job Review's data (or everything, if it couldn't load)
+  const stTo = cut ? (cut > to ? to : prevIso(cut)) : to;
+  if(!cut || cut > from){
+    const addST = (dem_c, dem_s, dem_r, spp_c, spp_s, spp_r)=>{ c.dc+=dem_c; c.dm+=dem_s; c.dr+=dem_r; c.sc+=spp_c; c.sm+=spp_s; c.sr+=spp_r; };
+    if(tech) DATA.td.forEach(r=>{ if(depts.includes(r[TD.dept]) && r[TD.tech]===tech && r[TD.date]>=from && r[TD.date]<=stTo) addST(r[TD.demand_calls]||0, r[TD.demand_sold]||0, r[TD.demand_rev]||0, r[TD.spp_calls]||0, r[TD.spp_sold]||0, r[TD.spp_rev]||0); });
+    else DATA.dd.forEach(r=>{ if(depts.includes(r[0]) && r[DD.date]>=from && r[DD.date]<=stTo) addST(r[DD.demand_calls]||0, r[DD.demand_sold]||0, r[DD.demand_rev]||0, r[DD.spp_calls]||0, r[DD.spp_sold]||0, r[DD.spp_rev]||0); });
+    if(stTo >= from) c.stBefore = cut && cut<=to ? cut : 'all';
+  }
+  if(cut && cut <= to){
+    const days = isoDays(cut, to);
+    [...new Set(days.map(d=>d.slice(0,7)))].forEach(m=>{ if(!JR.months.includes(m)) return; if(JR.loaded[m]!==true){ c.pending = c.pending || JR.loaded[m]!=='failed'; jrLoadMonth(m); } });
+    const short = tech ? jrShort(tech) : '';
+    days.forEach(d=>{
+      depts.forEach(dp=>{
+        const a = JR.agg[dp+'|'+(tech?short:'')+'|'+d]; if(!a) return;
+        c.dc+=a.dc; c.dm+=a.dm; c.dr+=a.dr; c.sc+=a.sc; c.sm+=a.sm; c.sr+=a.sr;
+      });
+    });
+    c.jrDays = days.length;
+  }
+  return c;
+}
+function prevIso(iso){ const d=new Date(iso+'T12:00:00Z'); d.setUTCDate(d.getUTCDate()-1); return d.toISOString().slice(0,10); }
+function ctSourceNote(c){
+  if(!c) return '';
+  if(c.pending) return 'loading Job Review jobs&hellip;';
+  if(c.stBefore==='all') return JR.failed ? 'Job Review data unavailable &mdash; using ServiceTitan&rsquo;s flags' : 'before Job Review data (starts '+fmtDate(JR.start)+') &mdash; ServiceTitan&rsquo;s flags';
+  if(c.stBefore) return 'Job Review rules from '+fmtDate(c.stBefore)+'; ServiceTitan&rsquo;s flags before';
+  return 'Job Review rules';
+}
+
 function destroyCharts(){ chartRefs.forEach(c=>c.destroy()); chartRefs=[]; }
 
 function updateLatestDate(){
@@ -499,20 +583,23 @@ function updateLatestDate(){
 }
 
 function renderKPIRowFromTotals(t){
-  // ServiceTitan's formulas: conversion = sold opportunities / opportunities; avg sale = revenue / sold opportunities.
-  const conv = t.calls>0 ? t.sold_calls/t.calls : 0;
-  const avgSale = t.sold_calls>0 ? t.rev/t.sold_calls : 0;
+  // Demand + System Check calls, counted with the Job Review's C&T rules: conversion = money calls / calls run,
+  // avg sale = Demand + System Check revenue / money calls.
+  const c = t.ct, calls = c.dc+c.sc, money = c.dm+c.sm;
+  const conv = calls>0 ? money/calls : 0;
+  const avgSale = money>0 ? (c.dr+c.sr)/money : 0;
+  const note = ctSourceNote(c);
   const eff = t.hours_paid>0 ? t.sold/t.hours_paid : 0;
   const na = !t.hasOperational;
   return `
   <div class="kpi-row">
     <div class="kpi-card"><div class="kpi-label">Completed Revenue</div><div class="kpi-value">${fmtMoney(t.rev)}</div><div class="kpi-sub">${fmtMoneyFull(t.rev)}</div></div>
-    <div class="kpi-card"><div class="kpi-label">Total Calls</div><div class="kpi-value">${na?'&mdash;':t.calls.toLocaleString()}</div><div class="kpi-sub">${na?'not tracked for install jobs':t.sold_calls.toLocaleString()+' sold'}</div></div>
-    <div class="kpi-card"><div class="kpi-label">Conversion Rate</div><div class="kpi-value">${na?'&mdash;':fmtPct(conv)}</div><div class="kpi-sub">sold opportunities / opportunities</div></div>
-    ${na ? '' : (()=>{ const o=t.opp, dr=oppRate(o.demand_sold,o.demand_calls), sr=oppRate(o.spp_sold,o.spp_calls), note=oppCoverageNote(o);
-      return `<div class="kpi-card"><div class="kpi-label">Demand Conversion</div><div class="kpi-value">${dr===null?'&mdash;':fmtPct(dr)}</div><div class="kpi-sub">${o.trackedDays===0?'':`${o.demand_sold} sold / ${o.demand_calls} demand opportunities`}${note?(o.trackedDays?'<br>':'')+note:''}</div></div>
-    <div class="kpi-card"><div class="kpi-label">System Check Conversion</div><div class="kpi-value">${sr===null?'&mdash;':fmtPct(sr)}</div><div class="kpi-sub">${o.trackedDays===0?'':`${o.spp_sold} sold / ${o.spp_calls} system check opportunities`}${note?(o.trackedDays?'<br>':'')+note:''}</div></div>`; })()}
-    <div class="kpi-card"><div class="kpi-label">Avg Sale</div><div class="kpi-value">${na?'&mdash;':fmtMoney(avgSale)}</div><div class="kpi-sub">per sold opportunity</div></div>
+    <div class="kpi-card"><div class="kpi-label">Total Calls</div><div class="kpi-value">${na?'&mdash;':calls.toLocaleString()}</div><div class="kpi-sub">${na?'not tracked for install jobs':money.toLocaleString()+' money calls &middot; demand + system checks'}</div></div>
+    <div class="kpi-card"><div class="kpi-label">Conversion Rate</div><div class="kpi-value">${na?'&mdash;':fmtPct(conv)}</div><div class="kpi-sub">money calls / calls run<br>${note}</div></div>
+    ${na ? '' : (()=>{ const dr=oppRate(c.dm,c.dc), sr=oppRate(c.sm,c.sc);
+      return `<div class="kpi-card"><div class="kpi-label">Demand Conversion</div><div class="kpi-value">${dr===null?'&mdash;':fmtPct(dr)}</div><div class="kpi-sub">${c.dm} money calls / ${c.dc} demand calls<br>avg sale ${c.dm?fmtMoney(c.dr/c.dm):'&mdash;'}</div></div>
+    <div class="kpi-card"><div class="kpi-label">System Check Conversion</div><div class="kpi-value">${sr===null?'&mdash;':fmtPct(sr)}</div><div class="kpi-sub">${c.sm} money calls / ${c.sc} system checks<br>avg sale ${c.sm?fmtMoney(c.sr/c.sm):'&mdash;'}</div></div>`; })()}
+    <div class="kpi-card"><div class="kpi-label">Avg Sale</div><div class="kpi-value">${na?'&mdash;':fmtMoney(avgSale)}</div><div class="kpi-sub">per money call</div></div>
     <div class="kpi-card"><div class="kpi-label">Sold Hour Efficiency</div><div class="kpi-value">${na?'&mdash;':fmtPct(eff)}</div><div class="kpi-sub">${na?'not tracked for install jobs':'sold hrs / hours paid'}</div></div>
   </div>`;
 }
@@ -541,12 +628,12 @@ function renderOverview(){
   html += `<div class="section-title">By Department</div><div class="dept-grid">`;
   DEPTS.forEach(dept=>{
     const t = computeTotals(dept, null, installMode);
-    const conv = t.calls>0? t.sold_calls/t.calls:0;
+    const ctCalls = t.ct.dc+t.ct.sc, conv = ctCalls>0 ? (t.ct.dm+t.ct.sm)/ctCalls : 0;
     html += `
     <div class="dept-card" style="--dept-color:${DEPT_COLOR[dept]}" data-goto="${dept}">
       <div class="dept-card-name">${dept}</div>
       <div class="dept-card-rev" style="color:${DEPT_COLOR[dept]}">${fmtMoney(t.rev)}</div>
-      <div class="dept-card-row"><span>${t.calls.toLocaleString()} calls</span><span>${fmtPct(conv)} conv.</span></div>
+      <div class="dept-card-row"><span>${ctCalls.toLocaleString()} calls</span><span>${fmtPct(conv)} conv.</span></div>
       <div class="dept-card-cta">View department &rarr;</div>
     </div>`;
   });
@@ -615,10 +702,10 @@ function renderPerformanceSummary(dept, tech){
   <div class="panel" style="margin-bottom:20px;">
     <div class="panel-title">Individual Performance Summary &mdash; ${tech}</div>
     <table>
-      <thead><tr><th>Category</th><th>Revenue</th><th>Opportunities</th><th>Sold</th><th>Conv. Rate</th><th>Avg Sale</th><th>Tasks</th></tr></thead>
+      <thead><tr><th>Category</th><th>Revenue</th><th>Calls</th><th>Money Calls</th><th>Conv. Rate</th><th>Avg Sale</th><th>Tasks</th></tr></thead>
       <tbody>
-        ${catRow('Demand','#2B4EE6', t.demand_rev, t.demand_calls, t.demand_sold, t.demand_tasks, !hasCTSource)}
-        ${catRow('SPP','#F3770C', t.spp_rev, t.spp_calls, t.spp_sold, t.spp_tasks, !hasCTSource)}
+        ${catRow('Demand','#2B4EE6', t.ct.dr, t.ct.dc, t.ct.dm, t.demand_tasks, !hasCTSource)}
+        ${catRow('SPP','#F3770C', t.ct.sr, t.ct.sc, t.ct.sm, t.spp_tasks, !hasCTSource)}
         ${catRow('COD','#1E9E5A', t.cod_rev, t.cod_calls, t.cod_sold, t.cod_tasks, !hasCTSource)}
       </tbody>
     </table>
@@ -682,10 +769,10 @@ function renderDept(dept){
       <th></th>
       <th>Tech</th>
       <th data-sort="rev">Revenue</th>
-      <th data-sort="calls">Calls</th>
-      <th data-sort="conv" title="Sold opportunities / opportunities (ServiceTitan's formula)">Conv. Rate</th>
-      <th data-sort="demand_conv" title="Sold demand opportunities / demand opportunities (ServiceTitan's formula)">Demand Conv.</th>
-      <th data-sort="spp_conv" title="Sold system check opportunities / system check opportunities (ServiceTitan's formula)">Sys Check Conv.</th>
+      <th data-sort="calls" title="Demand + System Check calls run (Job Review rules)">Calls</th>
+      <th data-sort="conv" title="Money calls / calls run, Demand + System Checks (Job Review rules)">Conv. Rate</th>
+      <th data-sort="demand_conv" title="Demand money calls / demand calls (Job Review rules)">Demand Conv.</th>
+      <th data-sort="spp_conv" title="System check money calls / system checks (Job Review rules)">Sys Check Conv.</th>
       <th data-sort="hours_paid">Hours Paid</th>
       <th data-sort="on_job">On-Job Hrs</th>
       <th data-sort="sold">Sold Hrs</th>
@@ -726,9 +813,10 @@ function renderDept(dept){
   }});
   chartRefs.push(c2);
 
-  const conv = totals.hasOperational && totals.calls>0 ? totals.sold_calls/totals.calls : null;
-  const c3 = new Chart(document.getElementById('deptConv'), {type:'doughnut', data:{labels:['Sold','Not Sold'],
-    datasets:[{data: conv===null?[1]:[totals.sold_calls, totals.calls-totals.sold_calls], backgroundColor: conv===null?['#E4E7F0']:['#082971','#E4E7F0'], borderWidth:0}]},
+  const ctCalls = totals.ct.dc+totals.ct.sc, ctMoney = totals.ct.dm+totals.ct.sm;
+  const conv = totals.hasOperational && ctCalls>0 ? ctMoney/ctCalls : null;
+  const c3 = new Chart(document.getElementById('deptConv'), {type:'doughnut', data:{labels:['Money calls','Other calls'],
+    datasets:[{data: conv===null?[1]:[ctMoney, Math.max(0, ctCalls-ctMoney)], backgroundColor: conv===null?['#E4E7F0']:['#082971','#E4E7F0'], borderWidth:0}]},
     options:{maintainAspectRatio:false, plugins:{legend:{display:false}, tooltip:{enabled:conv!==null}}, cutout:'70%'}});
   c3.centerText = conv===null ? 'N/A' : fmtPct(conv);
   c3.update();
@@ -756,10 +844,10 @@ function renderLeaderboard(dept){
 
   let list = [...techNames].map(tech=>{
     const t = computeTotals(dept, tech, installMode);
-    const dc = oppRate(t.opp.demand_sold, t.opp.demand_calls), sc = oppRate(t.opp.spp_sold, t.opp.spp_calls);
-    return {tech, rev:t.rev, calls:t.calls, conv: t.calls>0? t.sold_calls/t.calls : 0,
-      demand_conv: dc===null?-1:dc, spp_conv: sc===null?-1:sc, demand_txt: dc===null?'&mdash;':fmtPct(dc)+` <span style="color:var(--text-mute);font-size:10.5px;">${t.opp.demand_sold}/${t.opp.demand_calls}</span>`+catRev(t.demand_rev, t.opp.demand_sold),
-      spp_txt: sc===null?'&mdash;':fmtPct(sc)+` <span style="color:var(--text-mute);font-size:10.5px;">${t.opp.spp_sold}/${t.opp.spp_calls}</span>`+catRev(t.spp_rev, t.opp.spp_sold),
+    const c = t.ct, dc = oppRate(c.dm, c.dc), sc = oppRate(c.sm, c.sc), ctCalls = c.dc+c.sc;
+    return {tech, rev:t.rev, calls:ctCalls, conv: ctCalls>0? (c.dm+c.sm)/ctCalls : 0,
+      demand_conv: dc===null?-1:dc, spp_conv: sc===null?-1:sc, demand_txt: dc===null?'&mdash;':fmtPct(dc)+` <span style="color:var(--text-mute);font-size:10.5px;">${c.dm}/${c.dc}</span>`+catRev(c.dr, c.dm),
+      spp_txt: sc===null?'&mdash;':fmtPct(sc)+` <span style="color:var(--text-mute);font-size:10.5px;">${c.sm}/${c.sc}</span>`+catRev(c.sr, c.sm),
       hours_paid:t.hours_paid, on_job:t.on_job, sold:t.sold, warranty:t.warranty, callbacks:t.callbacks, na: !t.hasOperational};
   });
 
@@ -1306,6 +1394,7 @@ async function refreshShared(){
   if(btn){ btn.disabled = true; btn.textContent = '\u27f3 Refreshing\u2026'; }
   await loadAllShared();
   updateLatestDate();
+  jrInit();
   switchView(currentView);
   if(btn){ btn.disabled = false; btn.textContent = '\u27f3 Refresh'; }
 }
@@ -1578,8 +1667,9 @@ function daysSince(dateStr){
 }
 function combinedTechPerf(tech){
   const dept = techDept(tech);
-  const t = dept ? computeTotals(dept, tech, 'ct') : {rev:0,calls:0,sold_calls:0};
-  return { revenue:t.rev, calls:t.calls, convRate: t.calls>0? t.sold_calls/t.calls:0, avgSale: t.sold_calls>0? t.rev/t.sold_calls:0 };
+  const t = dept ? computeTotals(dept, tech, 'ct') : {rev:0, ct:{dc:0,dm:0,dr:0,sc:0,sm:0,sr:0}};
+  const c = t.ct, calls = c.dc+c.sc, money = c.dm+c.sm;
+  return { revenue:t.rev, calls, convRate: calls>0? money/calls:0, avgSale: money>0? (c.dr+c.sr)/money:0 };
 }
 // Last-14-days vs prior-14-days, for the Conv Rate / Avg Sale trend arrows on Coverage & Performance.
 function twoWeekTrend(tech){
@@ -1590,11 +1680,9 @@ function twoWeekTrend(tech){
   const d14 = new Date(end); d14.setDate(end.getDate()-13);
   const d15 = new Date(end); d15.setDate(end.getDate()-14);
   const d28 = new Date(end); d28.setDate(end.getDate()-27);
-  const rows = DATA.td.filter(r=> r[TD.dept]===dept && r[TD.tech]===tech);
   const agg = (fromIso, toIso) => {
-    let rev=0, calls=0, money=0;
-    rows.forEach(r=>{ if(r[TD.date]>=fromIso && r[TD.date]<=toIso){ rev+=r[TD.rev]; calls+=r[TD.calls]; money+=(r[TD.sold_calls]||0); } });
-    return { conv: calls>0? money/calls:null, avgSale: money>0? rev/money:null };
+    const c = ctCounts(dept, tech, fromIso, toIso), calls = c.dc+c.sc, money = c.dm+c.sm;
+    return { conv: calls>0? money/calls:null, avgSale: money>0? (c.dr+c.sr)/money:null };
   };
   const recent = agg(iso(d14), LATEST_DATE);
   const prior = agg(iso(d28), iso(d15));
@@ -3442,6 +3530,7 @@ loadAllShared().then(()=>{
     range = {from:start.toISOString().slice(0,10), to:LATEST_DATE};
   }
   appDataReady = true;
+  jrInit();
   const pwEl = document.getElementById('login_pw'), btnEl = document.getElementById('loginBtn');
   if(pwEl){ pwEl.disabled = false; pwEl.focus(); }
   if(btnEl){ btnEl.disabled = false; btnEl.textContent = 'Sign In'; }
