@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-04T12:08:57.126Z",
-  "stage": "failed",
-  "detail": "Step 1: no \"Daily Job Report\" email found from onservicetitan.com for today (2026-12-04). Most recent such email on file is dated 2026-12-03 (received 2026-12-03T13:03:30Z, data as of 12/3/2026 8:01 AM). Current time is 2026-12-04T12:08Z (~7:08 AM Eastern); based on the pattern of the last several days, ServiceTitan typically sends this report around 8:01-8:10 AM Eastern, so it is likely this run simply fired before today's email arrived rather than a genuine ServiceTitan outage. Stopping per Step 1 instructions rather than guessing or publishing anything; leaving it to the watchdog run (~25 min later) to re-check.",
-  "run_context": "scheduled"
+  "time": "2026-12-04T12:36:32.872Z",
+  "stage": "email_not_found",
+  "detail": "",
+  "run_context": "watchdog"
 }
