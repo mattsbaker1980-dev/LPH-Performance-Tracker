@@ -1,1 +1,1 @@
-{"time":"2026-12-04T13:07:39.693Z","stage":"started","detail":"Parsing /root/.claude/projects/-home-claude/8d70a547-9b2b-5bfd-bef7-d72006c8b309/tool-results/mcp-Microsoft_365-read_resource-1796389646822-loiqva.txt","run_context":"watchdog2"}
+{"time":"2026-12-04T13:07:41.188Z","stage":"reconciled_ok","detail":"captured=178830 excluded=178830 total=357660","run_context":"watchdog2"}
