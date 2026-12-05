@@ -1,6 +1,1 @@
-{
-  "time": "2026-12-05T13:06:51.952Z",
-  "stage": "email_not_found",
-  "detail": "Watchdog2 run (second backup, ~1hr after primary): no \"Daily Job Report\" email from onservicetitan.com found for today (2026-12-05 local) as of this check (13:xx UTC). Searched sender onservicetitan.com since start of today: found 6 other ServiceTitan report emails (Daily Materials Vs. Invoice Report, Employee Time, Daily Sold Estimates Report, Daily Invoice Line Items with Description Report, Todays Sold Jobs, PO Cost Refresh) but none titled Daily Job Report. Primary (stage: failed, 12:07:56Z) and watchdog1 (stage: email_not_found, 12:36:15Z) also did not find it. No fallback sync run -- nothing written to dd.json/td.json/install.json.",
-  "run_context": "watchdog2"
-}
+{"time":"2026-12-05T14:06:59.071Z","stage":"started","detail":"Parsing /root/.claude/projects/-home-claude/eec495bd-6882-56ec-bb65-27dc3794d3b0/tool-results/mcp-Microsoft_365-read_resource-1796479605599-zyimgv.txt","run_context":"watchdog3"}
