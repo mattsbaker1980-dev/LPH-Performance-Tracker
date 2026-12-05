@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-05T12:36:15.106Z",
+  "time": "2026-12-05T13:06:51.952Z",
   "stage": "email_not_found",
-  "detail": "Watchdog run (~25 min after primary): no Daily Job Report email from onservicetitan.com found for today (2026-12-05 local) as of this check. Most recent Daily Job Report on file is dated 2026-12-04 (received ~8:06 AM local), consistent with the report typically arriving 8:01-8:06 AM local. Primary already logged the same email_not_found condition this morning (stage: failed at 2026-12-05T12:07:56.565Z). Too early for the report -- no fallback sync run; nothing written to dd.json/td.json/install.json.",
-  "run_context": "watchdog"
+  "detail": "Watchdog2 run (second backup, ~1hr after primary): no \"Daily Job Report\" email from onservicetitan.com found for today (2026-12-05 local) as of this check (13:xx UTC). Searched sender onservicetitan.com since start of today: found 6 other ServiceTitan report emails (Daily Materials Vs. Invoice Report, Employee Time, Daily Sold Estimates Report, Daily Invoice Line Items with Description Report, Todays Sold Jobs, PO Cost Refresh) but none titled Daily Job Report. Primary (stage: failed, 12:07:56Z) and watchdog1 (stage: email_not_found, 12:36:15Z) also did not find it. No fallback sync run -- nothing written to dd.json/td.json/install.json.",
+  "run_context": "watchdog2"
 }
