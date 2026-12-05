@@ -1,1 +1,1 @@
-{"time":"2026-12-05T14:06:59.071Z","stage":"started","detail":"Parsing /root/.claude/projects/-home-claude/eec495bd-6882-56ec-bb65-27dc3794d3b0/tool-results/mcp-Microsoft_365-read_resource-1796479605599-zyimgv.txt","run_context":"watchdog3"}
+{"time":"2026-12-05T14:07:00.496Z","stage":"reconciled_ok","detail":"captured=201409.24 excluded=201409.24 total=402818.48","run_context":"watchdog3"}
