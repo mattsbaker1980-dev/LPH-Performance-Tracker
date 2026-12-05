@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-05T12:07:56.565Z",
-  "stage": "failed",
-  "detail": "Step 1: no Daily Job Report email found from onservicetitan.com for today's local calendar date (2026-12-05) as of this scheduled run (07:05 local / 12:05 UTC). Most recent Daily Job Report on file is dated 2026-12-04 (received 13:06 UTC / ~8:06 AM local), consistent with the report typically arriving ~8:01-8:06 AM local -- today's report had likely not yet been sent when this run fired.",
-  "run_context": "scheduled"
+  "time": "2026-12-05T12:36:15.106Z",
+  "stage": "email_not_found",
+  "detail": "Watchdog run (~25 min after primary): no Daily Job Report email from onservicetitan.com found for today (2026-12-05 local) as of this check. Most recent Daily Job Report on file is dated 2026-12-04 (received ~8:06 AM local), consistent with the report typically arriving 8:01-8:06 AM local. Primary already logged the same email_not_found condition this morning (stage: failed at 2026-12-05T12:07:56.565Z). Too early for the report -- no fallback sync run; nothing written to dd.json/td.json/install.json.",
+  "run_context": "watchdog"
 }
