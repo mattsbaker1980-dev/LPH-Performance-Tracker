@@ -1,1 +1,6 @@
-{"time":"2026-12-06T13:07:33.459Z","stage":"done","detail":"Sync completed successfully","run_context":"watchdog2","confirmed_max_date":"2026-12-05","confirmed_row_counts":{"dd":1060,"td":5338,"install":1208},"report_revenue_reconciled":true}
+{
+  "time": "2026-12-07T12:08:22.320Z",
+  "stage": "failed",
+  "detail": "Step 1: no 'Daily Job Report' email found from onservicetitan.com for today's local calendar date (2026-12-07). Searched afterDateTime=2026-12-07T00:00:00Z and afterDateTime=2026-12-06T19:00:00Z (covers today in US-Eastern) with both a subject-text query and a sender-only filter -- zero results either way. Most recent matching email on file is the Dec 6 report, received 2026-12-06T13:06:31Z. Given ServiceTitan typically sends this report ~8:01-8:08 AM Eastern and current time is ~7:05 AM Eastern, the report may simply not have gone out yet rather than a true ServiceTitan failure, but per task instructions this counts as 'none found' so stopping here rather than guessing or waiting. Did not proceed to Step 2/3 (no attachment to read, daily_sync.js not run). Watchdog should recheck in ~25 minutes.",
+  "run_context": "scheduled"
+}
