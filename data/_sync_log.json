@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-07T12:08:22.320Z",
-  "stage": "failed",
-  "detail": "Step 1: no 'Daily Job Report' email found from onservicetitan.com for today's local calendar date (2026-12-07). Searched afterDateTime=2026-12-07T00:00:00Z and afterDateTime=2026-12-06T19:00:00Z (covers today in US-Eastern) with both a subject-text query and a sender-only filter -- zero results either way. Most recent matching email on file is the Dec 6 report, received 2026-12-06T13:06:31Z. Given ServiceTitan typically sends this report ~8:01-8:08 AM Eastern and current time is ~7:05 AM Eastern, the report may simply not have gone out yet rather than a true ServiceTitan failure, but per task instructions this counts as 'none found' so stopping here rather than guessing or waiting. Did not proceed to Step 2/3 (no attachment to read, daily_sync.js not run). Watchdog should recheck in ~25 minutes.",
-  "run_context": "scheduled"
+  "time": "2026-12-07T12:36:36.433Z",
+  "stage": "email_not_found",
+  "detail": "Watchdog run at ~7:35 AM ET on 2026-12-07: searched Outlook for a \"Daily Job Report\" email from onservicetitan.com received today (afterDateTime=2026-12-07T00:00:00, also tried a broad sender-only query with no date filter) -- zero results. Most recent matching email on file is still the Dec 6 report (Daily Job Report, received 2026-12-06T13:06:31Z / ~8:06 AM ET), which based on history typically arrives ~8:01-8:08 AM ET. Current time (~7:35 AM ET) is still before that window, so the report most likely has simply not gone out yet rather than a true failure. Per instructions this counts as \"none found\" -- stopping here per Step 1 rather than guessing or running Steps 2/3 with no attachment. Did not touch data/dd.json, data/td.json, data/install.json, data/ridealong.json, or index.html.",
+  "run_context": "watchdog"
 }
