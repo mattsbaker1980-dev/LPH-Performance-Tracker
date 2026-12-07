@@ -1,6 +1,1 @@
-{
-  "time": "2026-12-07T13:07:42.042Z",
-  "stage": "email_not_found",
-  "detail": "watchdog2 run at ~8:07 AM ET on 2026-12-07: searched Outlook (onservicetitan.com sender, and query \"Daily Job Report\") for an email received today (afterDateTime=2026-12-07T00:00:00) -- zero results. Newest matching email on file is still the Dec 6 report (received 2026-12-06T13:06:31Z, data as of 12/6/2026 8:02 AM). Historical arrival window is ~13:01-13:10 UTC (~8:01-8:10 AM ET); current time (13:07 UTC) is within that window but the report has not landed yet. Per instructions this counts as \"none found\" -- stopping here per Step 1 rather than guessing or running Steps 2/3 with no attachment. Did not touch data/dd.json, data/td.json, data/install.json, data/ridealong.json, or index.html.",
-  "run_context": "watchdog2"
-}
+{"time":"2026-12-07T14:08:06.761Z","stage":"started","detail":"Parsing /root/.claude/projects/-home-claude/e799c6f9-7eaf-5fa8-a0fa-51f4ed8c30e7/tool-results/mcp-Microsoft_365-read_resource-1796652472977-8wkz82.txt","run_context":"watchdog3"}
