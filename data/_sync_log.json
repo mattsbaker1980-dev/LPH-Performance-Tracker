@@ -1,1 +1,1 @@
-{"time":"2026-12-08T13:06:50.932Z","stage":"wrote_td","detail":"{\"before\":5338,\"after\":5360,\"updated\":92,\"added\":22,\"removed\":0}","run_context":"watchdog2"}
+{"time":"2026-12-08T13:06:54.013Z","stage":"wrote_install","detail":"{\"before\":1208,\"after\":1216,\"updated\":19,\"added\":8}","run_context":"watchdog2"}
