@@ -1,6 +1,1 @@
-{
-  "time": "2026-12-08T12:36:15.975Z",
-  "stage": "email_not_found",
-  "detail": "Watchdog run: no \"Daily Job Report\" email from onservicetitan.com found for today (2026-12-08). Only email from that sender today is \"PO Cost Refresh\" (received 2026-12-08T12:05:39Z). Consistent with primary sync failure reason: daily report typically arrives ~13:01-13:08 UTC, and this watchdog ran before that window. Stopped per instructions without guessing or publishing.",
-  "run_context": "watchdog"
-}
+{"time":"2026-12-08T13:06:42.683Z","stage":"started","detail":"Parsing /root/.claude/projects/-home-claude/d480b59f-a8cb-5301-891d-1c66ec7c7a2b/tool-results/mcp-Microsoft_365-read_resource-1796735188972-rp3knm.txt","run_context":"watchdog2"}
