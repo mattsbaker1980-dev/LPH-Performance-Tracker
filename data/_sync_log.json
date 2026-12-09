@@ -1,1 +1,1 @@
-{"time":"2026-12-09T13:06:34.236Z","stage":"reconciled_ok","detail":"captured=222596.12 excluded=222596.12 total=445192.24","run_context":"watchdog2"}
+{"time":"2026-12-09T13:06:37.261Z","stage":"wrote_dd","detail":"{\"before\":1064,\"after\":1067,\"updated\":16,\"added\":3}","run_context":"watchdog2"}
