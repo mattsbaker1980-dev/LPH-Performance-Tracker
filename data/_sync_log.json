@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-09T12:07:59.025Z",
-  "stage": "failed",
-  "detail": "Step 1: no Daily Job Report email from onservicetitan.com found for today (searched afterDateTime=2026-12-09T00:00:00Z, both with and without subject filter, 0 results). Historical pattern shows this email typically arrives 13:00-13:10 UTC; current run time is ~12:05 UTC, likely before today's report has been sent. Did not proceed to steps 2-4.",
-  "run_context": "scheduled"
+  "time": "2026-12-09T12:35:44.898Z",
+  "stage": "email_not_found",
+  "detail": "",
+  "run_context": "watchdog"
 }
