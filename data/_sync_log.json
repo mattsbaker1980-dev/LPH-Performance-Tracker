@@ -1,1 +1,1 @@
-{"time":"2026-12-09T13:06:44.133Z","stage":"wrote_install","detail":"{\"before\":1216,\"after\":1219,\"updated\":22,\"added\":3}","run_context":"watchdog2"}
+{"time":"2026-12-09T13:06:45.815Z","stage":"done","detail":"Sync completed successfully","run_context":"watchdog2","confirmed_max_date":"2026-12-08","confirmed_row_counts":{"dd":1067,"td":5383,"install":1219},"report_revenue_reconciled":true}
