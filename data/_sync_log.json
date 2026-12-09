@@ -1,1 +1,1 @@
-{"time":"2026-12-09T13:06:32.471Z","stage":"started","detail":"Parsing /root/.claude/projects/-home-claude/78338de6-2185-5cd8-8f60-fe1209c52c79/tool-results/mcp-Microsoft_365-read_resource-1796821582443-sfagiv.txt","run_context":"watchdog2"}
+{"time":"2026-12-09T13:06:34.236Z","stage":"reconciled_ok","detail":"captured=222596.12 excluded=222596.12 total=445192.24","run_context":"watchdog2"}
