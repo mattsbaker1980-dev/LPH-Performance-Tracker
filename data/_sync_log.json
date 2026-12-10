@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-10T12:35:59.721Z",
+  "time": "2026-12-10T13:06:10.111Z",
   "stage": "email_not_found",
-  "detail": "Watchdog run: searched onservicetitan.com mail received today (2026-12-10); only found \"PO Cost Refresh\" (received 12:03:39Z), no \"Daily Job Report\" email yet as of run time 2026-12-10T12:35:59.724Z. Primary sync at 12:05Z had already failed for the same reason (report typically arrives ~13:03-13:06Z). Leaving data untouched; next scheduled run (primary tomorrow, or a later watchdog) should pick it up once the email lands.",
-  "run_context": "watchdog"
+  "detail": "Watchdog2 run: searched onservicetitan.com mail received today (2026-12-10); found Employee Time, All Estimates - Daily, Daily Materials Vs. Invoice Report, PO Cost Refresh -- no Daily Job Report email yet as of run time 2026-12-10T13:06:10.111Z. Leaving data untouched.",
+  "run_context": "watchdog2"
 }
