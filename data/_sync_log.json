@@ -1,1 +1,1 @@
-{"time":"2026-12-10T14:06:48.482Z","stage":"failed","detail":"Parse error: Couldn't find header row (line starting 'Job ID') in dump file","run_context":"watchdog3"}
+{"time":"2026-12-10T14:07:14.495Z","stage":"started","detail":"Parsing /root/.claude/projects/-home-claude/289ba768-9121-58b7-95ae-9505f55bd2aa/tool-results/mcp-Microsoft_365-read_resource-1796911624050-9llo32.txt","run_context":"watchdog3"}
