@@ -1,6 +1,1 @@
-{
-  "time": "2026-12-10T13:06:10.111Z",
-  "stage": "email_not_found",
-  "detail": "Watchdog2 run: searched onservicetitan.com mail received today (2026-12-10); found Employee Time, All Estimates - Daily, Daily Materials Vs. Invoice Report, PO Cost Refresh -- no Daily Job Report email yet as of run time 2026-12-10T13:06:10.111Z. Leaving data untouched.",
-  "run_context": "watchdog2"
-}
+{"time":"2026-12-10T14:06:46.729Z","stage":"started","detail":"Parsing /root/.claude/projects/-home-claude/289ba768-9121-58b7-95ae-9505f55bd2aa/tool-results/mcp-Microsoft_365-blob-1796911594079-yjuvzg.xlsx","run_context":"watchdog3"}
