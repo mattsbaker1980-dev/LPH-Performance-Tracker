@@ -1,6 +1,1 @@
-{
-  "time": "2026-12-12T13:07:00.139Z",
-  "stage": "email_not_found",
-  "detail": "Watchdog2 run: searched Outlook for sender onservicetitan.com / subject Daily Job Report -- newest Daily Job Report email found is from 2026-12-11 13:03:47Z (yesterday). No Daily Job Report for today (2026-12-12) as of this run (~2026-12-12T13:07:00.139Z). Report normally arrives ~13:02-13:04 UTC; as of this check it has not yet arrived. No parsing or write to dd.json/td.json/install.json attempted.",
-  "run_context": "watchdog2"
-}
+{"time":"2026-12-12T14:07:33.183Z","stage":"started","detail":"Parsing /root/.claude/projects/-home-claude/17a3b9e9-6e24-5fee-91b1-d0ba20c5a604/tool-results/mcp-Microsoft_365-read_resource-1797084444703-o6kz4c.txt","run_context":"watchdog3"}
