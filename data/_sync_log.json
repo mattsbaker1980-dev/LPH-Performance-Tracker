@@ -1,1 +1,6 @@
-{"time":"2026-12-12T12:08:22.772Z","stage":"failed","detail":"Step 1: no Daily Job Report email found from onservicetitan.com for today (2026-12-12). Checked via sender+afterDateTime filter (afterDateTime=2026-12-11T23:00:00Z) which returned zero results, and via subject/query search which showed the most recent Daily Job Report email dated 2026-12-11T13:03:47Z, none for 12-12. Current run time ~2026-12-12T12:05 UTC (~7:05am US/Eastern); the report normally arrives ~13:02-13:04 UTC (~8:02am Eastern), so it most likely has not been sent yet this run. Stopping per instructions rather than guessing or waiting. No parsing or write attempted.","run_context":"scheduled"}
+{
+  "time": "2026-12-12T12:36:09.634Z",
+  "stage": "email_not_found",
+  "detail": "Watchdog run: searched Outlook for sender onservicetitan.com with afterDateTime=2026-12-12T00:00:00Z, order newest -- zero results returned. Current time ~12:35 UTC (~7:35am US/Eastern). The Daily Job Report email normally arrives ~13:02-13:04 UTC (~8:02am Eastern), so as of this run it has most likely not been sent yet. Note: both the primary and this watchdog appear to be firing roughly an hour earlier than their intended US/Eastern wall-clock times (primary's prior failed run was logged at ~7:05am ET, this watchdog at ~7:35am ET, well before the primary's intended ~8:05am ET slot) -- consistent with the known UTC/DST schedule drift. No parsing or write to dd.json/td.json/install.json attempted.",
+  "run_context": "watchdog"
+}
